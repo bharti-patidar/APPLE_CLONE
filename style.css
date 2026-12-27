@@ -864,6 +864,21 @@ section {
     visibility: visible;
 }
 
+.pay-btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 14px;
+  border: none;
+  border-radius: 24px;
+  background: #0071e3;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+.pay-btn:hover {
+  background: #005bb5;
+}
+
 /* RIGHT SIDE DRAWER */
 .bag-drawer {
     position: fixed;
