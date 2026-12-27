@@ -879,6 +879,54 @@ section {
   background: #005bb5;
 }
 
+.payment-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(360px, 85vw);
+  padding: 28px;
+  border: 0;
+  border-radius: 20px;
+  background: white;
+  color: #1d1d1f;
+  box-shadow: 0 12px 45px #0003;
+}
+.payment-dialog::backdrop {
+  background: #0006;
+}
+.payment-dialog h2 {
+  font-size: 22px;
+  margin: 0 22px 20px 0;
+}
+.payment-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  border: 0;
+  background: transparent;
+  font-size: 24px;
+  cursor: pointer;
+}
+.payment-methods {
+  display: grid;
+  gap: 10px;
+}
+.payment-methods button {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  background: #f5f5f7;
+  color: #1d1d1f;
+  cursor: pointer;
+}
+.payment-methods button:hover {
+  border-color: #0071e3;
+}
+.payment-status {
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
 /* RIGHT SIDE DRAWER */
 .bag-drawer {
     position: fixed;
