@@ -143,21 +143,33 @@ if (!payBtn) {
 payBtn.textContent = "Payment Options";
 payBtn.hidden = count === 0;
 
-payBtn.onclick = () => {
-  const choice = prompt(
-    "Select payment method:\n1. UPI\n2. Card\n3. Cash on Delivery"
-  );
+        payBtn.onclick = () => {
+  const dialog = document.createElement("dialog");
+  dialog.className = "payment-dialog";
+  dialog.innerHTML = `
+    <button class="payment-close" aria-label="Close">×</button>
+    <h2>Select payment method</h2>
+    <div class="payment-methods">
+      <button>UPI</button>
+      <button>Card</button>
+      <button>Cash on Delivery</button>
+    </div>
+    <p class="payment-status" aria-live="polite"></p>
+  `;
 
-  const methods = {
-    "1": "UPI",
-    "2": "Card",
-    "3": "Cash on Delivery"
-  };
+  document.body.appendChild(dialog);
 
-  if (methods[choice]) {
-    alert("Demo checkout: " + methods[choice] +
-      "\nNo payment was made.");
-  }
+  dialog.querySelector(".payment-close").onclick = () => dialog.close();
+
+  dialog.querySelectorAll(".payment-methods button").forEach(btn => {
+    btn.onclick = () => {
+      dialog.querySelector(".payment-status").textContent =
+        "Selected: " + btn.textContent + " (demo only)";
+    };
+  });
+
+  dialog.addEventListener("close", () => dialog.remove(), { once: true });
+  dialog.showModal();
 };
         
         if (bagIcon) {
