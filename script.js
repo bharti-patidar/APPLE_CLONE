@@ -131,6 +131,35 @@ document.addEventListener("DOMContentLoaded", () => {
         drawer.querySelector(".bag-total").innerText =
             "Total: ₹" + total.toLocaleString("en-IN");
 
+        let payBtn = drawer.querySelector(".pay-btn");
+
+if (!payBtn) {
+  payBtn = document.createElement("button");
+  payBtn.className = "pay-btn";
+  payBtn.type = "button";
+  drawer.querySelector(".bag-total").after(payBtn);
+}
+
+payBtn.textContent = "Payment Options";
+payBtn.hidden = count === 0;
+
+payBtn.onclick = () => {
+  const choice = prompt(
+    "Select payment method:\n1. UPI\n2. Card\n3. Cash on Delivery"
+  );
+
+  const methods = {
+    "1": "UPI",
+    "2": "Card",
+    "3": "Cash on Delivery"
+  };
+
+  if (methods[choice]) {
+    alert("Demo checkout: " + methods[choice] +
+      "\nNo payment was made.");
+  }
+};
+        
         if (bagIcon) {
             bagIcon.setAttribute("aria-label", `Shopping bag, ${count} items`);
             bagIcon.setAttribute("title", `Bag (${count})`);
